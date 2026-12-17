@@ -17,16 +17,152 @@
   </nav>
 
   <div class="container">
-    <h1>Projects</h1>
-    <div class="project-item">
-      <h2>Project One</h2>
-      <p>Brief description of your first project.</p>
-    </div>
-    <div class="project-item">
-      <h2>Project Two</h2>
-      <p>Brief description of your second project.</p>
-    </div>
+    
+    <!-- PROJECT ENTRY 1 -->
+    <section class="project-showcase">
+      
+      <!-- 1. Hero Banner Image + Overlay Title -->
+      <div class="project-hero">
+        <img src="projectimages\makeable\bannerimage_makeable.JPG" alt="MakeAble TouchType Braille Keyboard">
+        <h1 class="hero-title">MakeAble</h1>
+      </div>
+
+      <!-- 2. Middle Split: Feature Image (Left) & Role Details (Right) -->
+      <div class="project-details">
+        <div class="detail-image">
+          <a href="https://www.youtube.com/watch?v=2YLqEB1jLVw" target="_blank" rel="noopener noreferrer">
+            <img src="projectimages\makeable\2026-makeable-challenge-3.jpg" alt="MakeAble Logo">
+          </a>
+        </div>
+        
+        <div class="detail-text">
+          <h2>Team Lead</h2>
+          <h3>3D Printed Custom Braille Keyboard (Touch Type)</h3>
+          <p class="description">
+            I led the finalist team that developed Touch Type, an affordable tactile 12-key braille keyboard for Jasmine, who has Leber Congenital Amaurosis and cannot read or write print. The 3D-printed device features six raised-dot keys for braille input and six customizable keys for additional functions. Designed to be easy to assemble and adapt, it offers a low-cost, open-source alternative to expensive commercial solutions. My team iterated extensively to refine size, weight, ergonomics, and durability.
+          </p>
+          <a href="https://www.makeablechallenge.com/" target="_blank" class="project-link">www.makeablechallenge.com</a>
+          <p class="date-range">August 2025 - June 2026</p>
+        </div>
+      </div>
+      <!-- 3. Bottom 3-Column Image Gallery -->
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-wrapper">
+            <img src="projectimages\makeable\MakeAble_Model.png" alt="3D model of prototype in Autodesk Fusion 360">
+          </div>
+          <p class="video-caption">3D model of prototype in Autodesk Fusion 360</p>
+        </div>
+
+        <div class="video-card">
+          <div class="video-wrapper">
+            <img src="projectimages\makeable\Wire_Position.webp" alt="Wiring diagram of all components">
+          </div>
+          <p class="video-caption">Wiring diagram of all components</p>
+        </div>
+
+        <div class="video-card">
+          <div class="video-wrapper">
+            <img src="projectimages\makeable\wiring diagram.webp" alt="All keys in 3D printed housing with soldered wires">
+          </div>
+          <p class="video-caption">All keys in 3D printed housing with soldered wires</p>
+        </div>
+      </div>
+
+
+    </section>
+
   </div>
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <button class="lightbox-prev" aria-label="Previous image">&#10094;</button>
+    
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption"></p>
+    </div>
+    
+    <button class="lightbox-next" aria-label="Next image">&#10095;</button>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const closeBtn = document.querySelector('.lightbox-close');
+    const prevBtn = document.querySelector('.lightbox-prev');
+    const nextBtn = document.querySelector('.lightbox-next');
+
+    let currentGallery = [];
+    let currentIndex = 0;
+
+    // Group images by project section so arrow keys flip through that project's images
+    document.querySelectorAll('.project-showcase').forEach(section => {
+      const images = Array.from(section.querySelectorAll('.video-wrapper img'));
+      
+      images.forEach((img, index) => {
+        img.addEventListener('click', () => {
+          currentGallery = images;
+          currentIndex = index;
+          openLightbox();
+        });
+      });
+    });
+
+    function openLightbox() {
+      updateLightboxContent();
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightboxContent() {
+      const activeImg = currentGallery[currentIndex];
+      lightboxImg.src = activeImg.src;
+      lightboxImg.alt = activeImg.alt;
+
+      // Grab the matching caption below the image card
+      const card = activeImg.closest('.video-card');
+      const caption = card ? card.querySelector('.video-caption') : null;
+      lightboxCaption.textContent = caption ? caption.textContent : activeImg.alt;
+    }
+
+    function showNext() {
+      currentIndex = (currentIndex + 1) % currentGallery.length;
+      updateLightboxContent();
+    }
+
+    function showPrev() {
+      currentIndex = (currentIndex - 1 + currentGallery.length) % currentGallery.length;
+      updateLightboxContent();
+    }
+
+    // Click Controls
+    closeBtn.addEventListener('click', closeLightbox);
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
+
+    // Close when clicking the dark backdrop outside the image
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Keyboard Navigation (ArrowLeft, ArrowRight, Escape)
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
 
 </body>
 </html>
