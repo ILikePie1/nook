@@ -7,7 +7,7 @@
   <link rel="icon" type="image/jpg" sizes="32x32" href="icon.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="about-page">
 
   <nav>
     <a href="index.html" class="logo">Nikkolos Miyoshi</a>
@@ -18,10 +18,162 @@
     </ul>
   </nav>
 
-  <div class="container">
-    <h1>About</h1>
-    <p>Hello! I'm Nikkolos Miyoshi, a passionate undergraduate student in Biotechnology. I have a strong interest in the intersection of technology and biology, and I'm always eager to learn and explore new ideas.</p>
-  </div>
+  <!-- 1. Minimalist Hero with Spinning Circular Text -->
+  <section class="about-minimal-wrapper">
+    <div class="about-minimal-grid">
+      
+      <!-- Left: Circular Portrait with White Border + Evenly Spaced Spinning Text -->
+      <div class="image-circle" id="imageCircle">
+        <img src="profile.jpg" alt="Nikkolos Miyoshi">
+        <svg class="circle-text-svg" viewBox="0 0 320 320" aria-hidden="true">
+          <defs>
+            <!-- Radius = 126 | Circumference = 2 * pi * 126 = 791.68 -->
+            <path
+              id="circleTextPath"
+              d="M 160, 160 m -126, 0 a 126,126 0 1,1 252,0 a 126,126 0 1,1 -252,0"
+            />
+          </defs>
+          <text class="circle-text">
+            <textPath href="#circleTextPath" startOffset="0%" textLength="775" lengthAdjust="spacing">
+              WET-LAB BENCH • WIRING ROBOTS • 3D PRINTING • Research • 
+            </textPath>
+          </text>
+        </svg>
+      </div>
+
+      <!-- Right: Greeting & 3 Concise Bio Lines -->
+      <div class="about-minimal-text">
+        <h1>Hey, I’m Nikkolos.</h1>
+        <p>You can find me bouldering, hiking, volunteering, or at fellowship events.</p>
+        <p>I study Biotechnology at Cal Poly Pomona, bridging microbiology and hands-on engineering.</p>
+        <p>On the side, I research sustainable nutrient recovery and build projects like <a href="projects.html">TouchType</a>.</p>
+        
+        <div class="about-quick-links">
+          <a href="#resume">Resume</a>
+          <a href="resume.pdf" target="_blank">PDF</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. High-Contrast Minimalist Resume Section -->
+  <section id="resume" class="resume-container">
+    
+    <!-- Education -->
+    <div class="resume-block">
+      <div class="resume-label">Education</div>
+      <div class="resume-content">
+        <div class="resume-entry">
+          <div class="entry-header">
+            <h3>California State Polytechnic University, Pomona</h3>
+            <span class="entry-date">Expected May 2029</span>
+          </div>
+          <p class="entry-sub">B.S. in Biotechnology (Emphasis: Microbiology) &bull; GPA: 4.0 / 4.0</p>
+          <p class="entry-detail"><strong>Honors:</strong> President's Honors List (3.5+ GPA across 12+ units)</p>
+          <p class="entry-detail"><strong>Coursework:</strong> Microbiology, Genetics, General Chemistry I &amp; II, Physics I &amp; II, Quantitative Analysis, Organic Chemistry I</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="resume-block">
+      <div class="resume-label">Experience</div>
+      <div class="resume-content">
+        
+        <div class="resume-entry">
+          <div class="entry-header">
+            <h3>Undergraduate Researcher &mdash; NSF Grant</h3>
+            <span class="entry-date">June 2026 – July 2026</span>
+          </div>
+          <p class="entry-sub">Cal Poly Pomona &amp; Potash Hill, VT (Rich Earth Institute)</p>
+          <ul>
+            <li>Co-authored a research manuscript, technical report, and presentation evaluating urine-derived fertilizers (UDFs) for global phosphorus recovery.</li>
+            <li>Led a three-person sub-team synthesizing five policy briefs on closed-loop wastewater recycling, pathogen safety standards, and agricultural applications.</li>
+            <li>Collaborated across four research teams (12 students) during a field intensive in Vermont and presented findings to 50 scientists, innovators, and civic leaders.</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="entry-header">
+            <h3>Camp Counselor &amp; STEM Instructor</h3>
+            <span class="entry-date">June 2026 – August 2026</span>
+          </div>
+          <p class="entry-sub">Discovery Science Camp &bull; Cal Poly Pomona</p>
+          <ul>
+            <li>Facilitated hands-on STEM workshops and 3D design instruction for 200+ elementary students across an eight-week program.</li>
+            <li>Automated 3D printing slicing and batch-queuing workflows to accelerate student prototyping.</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="entry-header">
+            <h3>Undergraduate Literature Researcher</h3>
+            <span class="entry-date">Spring 2026</span>
+          </div>
+          <p class="entry-sub">First Year Experience / Kageyama Lab &bull; Cal Poly Pomona</p>
+          <ul>
+            <li>Conducted a systematic literature review on Alzheimer’s disease and dementia prevention, analyzing clinical trials on cognitive training, exercise, and lifestyle.</li>
+            <li>Synthesized findings into an academic research poster and co-presented preventative brain-health strategies.</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="entry-header">
+            <h3>STEAM Academy Intern</h3>
+            <span class="entry-date">June 2024 – July 2025</span>
+          </div>
+          <p class="entry-sub">California State Polytechnic University, Pomona</p>
+          <ul>
+            <li>Collaborated with Visual Communications faculty to draft a campus accessibility policy and prototype a radio-wave ID scanner replacement across two design iterations.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Projects & Leadership -->
+    <div class="resume-block">
+      <div class="resume-label">Projects &amp; Leadership</div>
+      <div class="resume-content">
+        
+        <div class="resume-entry">
+          <div class="entry-header">
+            <h3>Lead Designer &amp; Researcher &mdash; MakeAble Challenge (Finalist)</h3>
+            <span class="entry-date">2025</span>
+          </div>
+          <p class="entry-sub">Assistive Technology Capstone ("TouchType")</p>
+          <ul>
+            <li>Engineered a custom, 3D-printed tactile Braille keyboard to improve digital accessibility for individuals with visual impairments, conducting iterative ergonomic testing.</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="entry-header">
+            <h3>Robotics Electrical Member &mdash; FIRST Robotics (Team Sprocket)</h3>
+            <span class="entry-date">2025</span>
+          </div>
+          <p class="entry-sub">1,600+ Workshop &amp; Outreach Hours</p>
+          <ul>
+            <li>Designed, wired, soldered, and tested electrical subsystems on a 12-week build schedule across 50+ competition matches.</li>
+            <li>Co-organized a community STEAM Fair with 10+ clubs engaging 500+ attendees; awarded <strong>PLTW Student of the Year</strong> and <strong>Team Sprocket Scholarship</strong>.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="resume-block">
+      <div class="resume-label">Skills</div>
+      <div class="resume-content skills-list">
+        <p><strong>Laboratory:</strong> Aseptic technique, selective/differential media, bacterial staining (Gram, endospore, capsule), light microscopy, plaque assays, membrane filtration, SPC, MPN, phylogenetic tree analysis, technical writing.</p>
+        <p><strong>Engineering &amp; Code:</strong> MATLAB (Onramp Certified), Python, Autodesk Fusion 360 (3D CAD), 3D printing &amp; slicing, Multisim, Xilinx FPGA, soldering, crimping, wiring diagrams, HTML/CSS/JS.</p>
+        <p><strong>Languages:</strong> English (Fluent), Spanish (Proficient &mdash; CA State Seal of Biliteracy), Tagalog (Proficient).</p>
+      </div>
+    </div>
+
+  </section>
 
 </body>
 </html>
