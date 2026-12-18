@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects - Nikkolos Miyoshi Portfolio</title>
+  <link rel="icon" type="image/jpg" sizes="32x32" href="icon.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,12 +30,12 @@
 
       <!-- 2. Middle Split: Feature Image (Left) & Role Details (Right) -->
       <div class="project-details">
-        <div class="detail-image">
-          <a href="https://www.youtube.com/watch?v=2YLqEB1jLVw" target="_blank" rel="noopener noreferrer">
-            <img src="projectimages\makeable\2026-makeable-challenge-3.jpg" alt="MakeAble Logo">
-          </a>
+        <!-- 1. Your updated project thumbnail -->
+        <div class="detail-image" onclick="openVideoModal('2YLqEB1jLVw')">
+          <img src="projectimages/makeable/2026-makeable-challenge-3.jpg" alt="MakeAble Logo">
+          <div class="play-button">&#9658;</div>
         </div>
-        
+ 
         <div class="detail-text">
           <h2>Team Lead</h2>
           <h3>3D Printed Custom Braille Keyboard (Touch Type)</h3>
@@ -42,7 +43,7 @@
             I led the finalist team that developed Touch Type, an affordable tactile 12-key braille keyboard for Jasmine, who has Leber Congenital Amaurosis and cannot read or write print. The 3D-printed device features six raised-dot keys for braille input and six customizable keys for additional functions. Designed to be easy to assemble and adapt, it offers a low-cost, open-source alternative to expensive commercial solutions. My team iterated extensively to refine size, weight, ergonomics, and durability.
           </p>
           <a href="https://www.makeablechallenge.com/" target="_blank" class="project-link">www.makeablechallenge.com</a>
-          <p class="date-range">August 2025 - June 2026</p>
+          <p class="date-range">August 2024 - June 2025</p>
         </div>
       </div>
       <!-- 3. Bottom 3-Column Image Gallery -->
@@ -72,23 +73,82 @@
 
     </section>
 
+    <!-- PROJECT ENTRY 2 -->
+    <section class="project-showcase">
+      
+      <!-- 1. Hero Banner Image + Overlay Title -->
+      <div class="project-hero">
+        <img src="projectimages\guitar\guitarthumbnail.png" alt="Guitar Project Thumbnail">
+        <h1 class="hero-title">Custom Controller</h1>
+      </div>
+
+      <!-- 2. Middle Split: Feature Image (Left) & Role Details (Right) -->
+      <div class="project-details">
+        <!-- 1. Your updated project thumbnail -->
+        <div class="detail-image" onclick="openVideoModal('37w0Fupw_Ug')">
+          <img src="projectimages\guitar\youtube.jpg" alt="Photo of the guitar in use with a YouTube play button overlay">
+          <div class="play-button">&#9658;</div>
+        </div>
+ 
+        <div class="detail-text">
+          <h2>Student Project</h2>
+          <h3>Custom 3D Printed Hand Soldered Guitar Project (Guitar Hero Controller)</h3>
+          <p class="description">
+            I designed and built a custom 3D-printed guitar, focusing on both aesthetics and functionality. The project involved creating a unique body shape, selecting appropriate materials for durability and sound quality, and soldering the electronic components to ensure optimal performance. This hands-on experience allowed me to apply my skills in design, engineering, and electronics to create a fully functional musical instrument.
+          </p>
+          <a href="https://docs.google.com/document/d/1xTwcCIKve_WtPvp1EYLMu8Hr7_GxkF_ksKKYpEyF7jE/edit?tab=t.0" target="_blank" class="project-link">Project Documentation</a>
+          <p class="date-range">August 2024 - October 2024</p>
+        </div>
+      </div>
+      <!-- 3. Bottom 3-Column Image Gallery -->
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-wrapper">
+            <img src="projectimages\guitar\2.jpg" alt="Soldering guitar keys and continuity testing">
+          </div>
+          <p class="video-caption">Soldering the guitar keys and testing for continuity</p>
+        </div>
+
+        <div class="video-card">
+          <div class="video-wrapper">
+            <img src="projectimages\guitar\3.jpg" alt="3D printed guitar neck with key wiring">
+          </div>
+          <p class="video-caption">3D printed guitar neck with wiring to the keys</p>
+        </div>
+
+        <div class="video-card">
+          <div class="video-wrapper">
+            <img src="projectimages\guitar\1.jpg" alt="Soldered guitar body and neck">
+          </div>
+          <p class="video-caption">Soldered guitar body and neck</p>
+        </div>
+      </div>
+
+
+    </section>
+
   </div>
-  <!-- Lightbox Modal -->
+  <!-- Existing Lightbox Modal (Updated to support both Images and YouTube Videos) -->
   <div id="lightbox" class="lightbox" aria-hidden="true">
     <button class="lightbox-close" aria-label="Close">&times;</button>
-    <button class="lightbox-prev" aria-label="Previous image">&#10094;</button>
+    <button class="lightbox-prev" aria-label="Previous image">❮</button>
     
     <div class="lightbox-content">
       <img id="lightbox-img" src="" alt="">
+      <div id="lightbox-video-wrapper" style="display: none; width: 80vw; max-width: 900px; aspect-ratio: 16 / 9;">
+        <iframe id="lightbox-video" width="100%" height="100%" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
       <p id="lightbox-caption"></p>
     </div>
     
-    <button class="lightbox-next" aria-label="Next image">&#10095;</button>
+    <button class="lightbox-next" aria-label="Next image">❯</button>
   </div>
 
   <script>
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxVideoWrapper = document.getElementById('lightbox-video-wrapper');
+    const lightboxVideo = document.getElementById('lightbox-video');
     const lightboxCaption = document.getElementById('lightbox-caption');
     const closeBtn = document.querySelector('.lightbox-close');
     const prevBtn = document.querySelector('.lightbox-prev');
@@ -97,7 +157,24 @@
     let currentGallery = [];
     let currentIndex = 0;
 
-    // Group images by project section so arrow keys flip through that project's images
+    // 1. Handle YouTube Video Clicks on .detail-image
+    function openVideoModal(videoId) {
+      // Hide image & gallery arrows
+      lightboxImg.style.display = 'none';
+      prevBtn.style.display = 'none';
+      nextBtn.style.display = 'none';
+      lightboxCaption.textContent = '';
+
+      // Show video iframe
+      lightboxVideoWrapper.style.display = 'block';
+      lightboxVideo.src = "https://youtube.com" + "/embed/" + videoId + "?autoplay=1&rel=0";
+
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // 2. Group Gallery Images by Project Section
     document.querySelectorAll('.project-showcase').forEach(section => {
       const images = Array.from(section.querySelectorAll('.video-wrapper img'));
       
@@ -111,16 +188,24 @@
     });
 
     function openLightbox() {
+      // Hide video & show image + gallery arrows
+      lightboxVideoWrapper.style.display = 'none';
+      lightboxVideo.src = '';
+      lightboxImg.style.display = 'block';
+      prevBtn.style.display = 'block';
+      nextBtn.style.display = 'block';
+
       updateLightboxContent();
       lightbox.classList.add('active');
       lightbox.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden'; // Prevent background scrolling
+      document.body.style.overflow = 'hidden';
     }
 
     function closeLightbox() {
       lightbox.classList.remove('active');
       lightbox.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      lightboxVideo.src = ''; // Stops video audio immediately on close
     }
 
     function updateLightboxContent() {
@@ -128,7 +213,6 @@
       lightboxImg.src = activeImg.src;
       lightboxImg.alt = activeImg.alt;
 
-      // Grab the matching caption below the image card
       const card = activeImg.closest('.video-card');
       const caption = card ? card.querySelector('.video-caption') : null;
       lightboxCaption.textContent = caption ? caption.textContent : activeImg.alt;
@@ -149,20 +233,20 @@
     nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
     prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
 
-    // Close when clicking the dark backdrop outside the image
+    // Close when clicking the dark backdrop
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
     });
 
-    // Keyboard Navigation (ArrowLeft, ArrowRight, Escape)
+    // Keyboard Navigation (Escape works for both video & images; Arrows only for images)
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('active')) return;
-      if (e.key === 'ArrowRight') showNext();
-      if (e.key === 'ArrowLeft') showPrev();
       if (e.key === 'Escape') closeLightbox();
+      if (lightboxImg.style.display !== 'none') {
+        if (e.key === 'ArrowRight') showNext();
+        if (e.key === 'ArrowLeft') showPrev();
+      }
     });
   </script>
-
-
 </body>
 </html>

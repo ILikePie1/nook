@@ -458,3 +458,29 @@ body {
     right: 6px;
   }
 }
+
+.detail-image {
+  position: relative;
+  cursor: pointer;
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: background 0.25s ease;
+}
+
+.detail-image:hover .play-button {
+  background: #ff0000;
+}
